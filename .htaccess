@@ -1,0 +1,2 @@
+# Keeps .env and the database private when this folder sits inside htdocs.
+Require all denied

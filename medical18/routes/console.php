@@ -17,3 +17,14 @@ Artisan::command('pharmacy:admin {email}', function (string $email) {
     \App\Models\User::updateOrCreate(['email' => $email], ['name' => 'Admin', 'password' => $password]);
     $this->info("Admin $email is ready.");
 })->purpose('Create or reset an admin login');
+
+Artisan::command('pharmacy:2fa-off {email}', function (string $email) {
+    $user = \App\Models\User::where('email', $email)->first();
+    if (! $user) {
+        $this->error('No admin with that email.');
+
+        return 1;
+    }
+    $user->forceFill(['two_factor_secret' => null, 'two_factor_recovery' => null, 'two_factor_step' => null])->save();
+    $this->info("Google Authenticator is off for $email.");
+})->purpose('Turn off Google Authenticator when the phone is lost');

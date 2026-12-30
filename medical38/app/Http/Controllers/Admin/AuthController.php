@@ -17,10 +17,21 @@ class AuthController extends Controller
     {
         $credentials = $request->validate(['email' => 'required|email', 'password' => 'required']);
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (! Auth::validate($credentials)) {
             return back()->withErrors(['email' => 'Wrong email or password.'])->onlyInput('email');
         }
+        $user = Auth::getLastAttempted();
         $request->session()->regenerate();
+
+        if ($user->needsCode()) {
+            $request->session()->put('two_factor', [
+                'id' => $user->id, 'password' => $user->password,
+                'remember' => $request->boolean('remember'), 'until' => now()->addMinutes(5)->timestamp,
+            ]);
+
+            return redirect()->route('two-factor');
+        }
+        Auth::login($user, $request->boolean('remember'));
 
         return redirect()->intended(route('admin.store'));
     }

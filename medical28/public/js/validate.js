@@ -80,6 +80,14 @@ jQuery(($) => {
         },
     });
 
+    // Google Authenticator codes: 6 digits, or a recovery code where one is allowed.
+    v.addMethod('sixDigits', function (value, el) {
+        return this.optional(el) || /^\d{6}$/.test(value.replace(/\s/g, ''));
+    }, 'Enter the 6 digit code.');
+    check($('form.otp'), {});
+    check($('form.setup'), { rules: { code: { sixDigits: true } } });
+    check($('form.turn-off'), {});
+
     // Licence rows: form and number go together, and at least one full row is needed.
     const rows = store.find('.row');
     const field = (row, part) => $(row).find('[name$="[' + part + ']"]');

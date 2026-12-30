@@ -16,6 +16,9 @@
             <a href="{{ route('admin.stock') }}" @class(['active' => request()->routeIs('admin.stock')])>Stock</a>
             <a href="{{ route('admin.poster') }}" @class(['active' => request()->routeIs('admin.poster')])>QR poster</a>
             <a href="{{ route('admin.password') }}" @class(['active' => request()->routeIs('admin.password')])>Password</a>
+            @if (config('pharmacy.two_factor'))
+                <a href="{{ route('admin.security') }}" @class(['active' => request()->routeIs('admin.security')])>2-Step Login</a>
+            @endif
             <a href="{{ route('home') }}">View public page</a>
             <form method="post" action="{{ route('logout') }}">@csrf<button class="link">Log out</button></form>
         </nav>

@@ -1,0 +1,7 @@
+<svg viewBox="0 0 320 320" aria-hidden="true">
+    <path d="M160 300V120" stroke="var(--a1)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M160 130C108 104 104 48 160 14c56 34 52 90 0 116z" fill="var(--a1)"/>
+    <path d="M154 204C92 212 52 176 48 116c62-2 104 30 106 88zM166 204c62 8 102-28 106-88-62-2-104 30-106 88z" fill="var(--a2)"/>
+    <path d="M156 274c-46 14-86-6-104-52 48-12 90 6 104 52zM164 274c46 14 86-6 104-52-48-12-90 6-104 52z" fill="var(--a1)"/>
+    <path d="M160 118V44M148 196 74 134M172 196l74-62M148 266l-70-32M172 266l70-32" stroke="var(--a3)" stroke-width="3" stroke-linecap="round"/>
+<circle class="orbit" cx="160" cy="160" r="166" fill="none" stroke="var(--a2)" stroke-opacity=".45" stroke-width="2.500" stroke-dasharray="3 14"/><g class="float sat"><g transform="rotate(-35 14 262)"><rect x="-14" y="250" width="56" height="26" rx="13" fill="#fff" stroke="var(--a1)" stroke-width="2.500"/><path d="M14 250h15a13 13 0 0 1 0 26H14z" fill="var(--a2)" stroke="var(--a1)" stroke-width="2.500"/></g></g><g class="float sat" style="animation-delay:-2s"><circle cx="306" cy="246" r="18" fill="#fff" stroke="var(--a1)" stroke-width="2.500"/><path d="m294 258 24-24" stroke="var(--a1)" stroke-width="3"/></g><g class="float sat" style="animation-delay:-1.2s"><path d="M296 40h12v12h12v12h-12v12h-12V64h-12V52h12z" fill="var(--a2)" stroke="var(--a1)" stroke-width="2"/></g><g class="float sat" style="animation-delay:-3s"><circle cx="16" cy="54" r="11" fill="var(--a2)" stroke="var(--a1)" stroke-width="2"/></g></svg>

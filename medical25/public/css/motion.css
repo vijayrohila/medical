@@ -1,0 +1,92 @@
+/* Movement and extra graphics for the public page. Everything here is decoration:
+   with "reduce motion" switched on, or without this file, the page still reads the same. */
+.loop, .sway, .bob, .hop, .spin, .swing, .flick, .float, .drift, .bounce, .beat, .blink, .rock, .kite, .bee, .jig, .neon, .steam, .jet, .grow, .ray, .print, .sprout, .flip, .ripple, .drip { transform-box: fill-box; }
+.strip { position: relative; overflow: hidden; line-height: 0; }
+.strip svg { display: block; width: 100%; height: auto; min-height: 84px; aspect-ratio: 10; }
+.strip + main { padding-top: 32px; }
+
+.strip .go { transform-box: view-box; animation: go 14s linear infinite; } @keyframes go { from { transform: translateX(-160px); } to { transform: translateX(2000px); } }
+.loop { transform-box: view-box; animation: loop 8s linear infinite; } @keyframes loop { to { transform: translateX(var(--p)); } }
+.spin { transform-origin: center; animation: spin 8s linear infinite; } .rev { animation-direction: reverse; } @keyframes spin { to { transform: rotate(360deg); } }
+.sway { transform-origin: 50% 100%; animation: sway2 4s ease-in-out infinite alternate; } @keyframes sway2 { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+.swing { transform-origin: 50% 0; animation: swing 3.4s ease-in-out infinite alternate; } @keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.rock { transform-origin: 50% 80%; animation: swing 2.6s ease-in-out infinite alternate; }
+.bob, .float { animation: float 3.8s ease-in-out infinite; } @keyframes float { 50% { transform: translateY(-10px); } }
+.drift { animation: drift2 9s ease-in-out infinite alternate; } @keyframes drift2 { to { transform: translateX(36px); } }
+.hop { transform-origin: 50% 100%; animation: hop 5s ease-in-out infinite; } @keyframes hop { 0%, 78%, 100% { transform: none; } 84% { transform: translateY(-14px) rotate(-5deg); } 90% { transform: translateY(0) scaleY(.94); } 95% { transform: translateY(-4px); } }
+.bounce { animation: bounce 1.8s cubic-bezier(.35, 0, .65, 1) infinite alternate; } @keyframes bounce { to { transform: translateY(-52px) rotate(80deg); } }
+.beat { transform-origin: center; animation: beat 1.4s ease-in-out infinite; } @keyframes beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.18); } 40% { transform: scale(1.02); } }
+.flick { transform-origin: 50% 100%; animation: flick 1.3s ease-in-out infinite alternate; } @keyframes flick { to { transform: scale(.86, 1.12) skewX(4deg); opacity: .8; } }
+.blink { animation: blink 6s steps(1) infinite; } @keyframes blink { 0%, 100% { opacity: 1; } 45%, 62% { opacity: .18; } }
+.neon { animation: neon 5s infinite; } @keyframes neon { 0%, 38%, 43%, 100% { opacity: 1; } 40% { opacity: .45; } }
+.jig { animation: jig .45s ease-in-out infinite alternate; } @keyframes jig { to { transform: translateY(-2px); } }
+.kite { animation: kite 6s ease-in-out infinite alternate; } @keyframes kite { from { transform: translate(-10px, 6px) rotate(-12deg); } to { transform: translate(16px, -8px) rotate(14deg); } }
+.bee { animation: bee 2s ease-in-out infinite alternate; } @keyframes bee { to { transform: translateY(-20px) rotate(-8deg); } }
+.steam { animation: steam2 2.8s ease-in infinite; } @keyframes steam2 { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+.jet { transform-origin: 50% 100%; animation: jet 1.6s ease-in-out infinite alternate; } @keyframes jet { from { transform: scaleY(.6); } }
+.draw { stroke-dasharray: 1 1; animation: draw 8s ease-in-out infinite; } @keyframes draw { 0% { stroke-dashoffset: 1; } 45%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.trace { stroke-dasharray: .18 .82; animation: trace 5s linear infinite; } @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.pen { animation: pen 7s ease-in-out infinite; } @keyframes pen { 45%, 90% { transform: translateX(388px); } 100% { transform: translateX(388px); opacity: 0; } }
+.wave { animation: wave 1.6s ease-in-out infinite alternate; } @keyframes wave { from { transform: translateY(-34px); } to { transform: translateY(34px); } } .twist { animation: twist 1.6s ease-in-out infinite alternate; } @keyframes twist { 50% { transform: scaleY(.08); } }
+.grow { transform-origin: 50% 100%; animation: grow 5s ease-in-out infinite alternate; } @keyframes grow { from { transform: scaleY(.35); } }
+.ray { transform-origin: 0 100%; animation: beam 3.2s ease-in-out infinite alternate; } @keyframes beam { from { opacity: .25; } }
+.print { transform-origin: center; animation: print 11s infinite; } @keyframes print { 0% { opacity: 0; transform: scale(1.25); } 2%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.press { animation: press 11s linear infinite; } @keyframes press { to { transform: translateX(1570px); } }
+.bead { animation: bead 6s ease-in-out infinite alternate; } @keyframes bead { 0%, 35% { transform: none; } 55%, 100% { transform: translateX(34px); } }
+.sprout { transform-origin: 50% 100%; animation: sprout 9s ease-out infinite; } @keyframes sprout { 0% { transform: scale(0); } 14%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+.rain { animation: rain2 1.3s linear infinite; } @keyframes rain2 { from { transform: translateY(-40px); } to { transform: translate(-22px, 110px); opacity: .2; } }
+.ripple { transform-origin: center; animation: ripple 2.8s ease-out infinite; } @keyframes ripple { from { transform: scale(.1); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }
+.bubble-up { animation: bubbleup 5s ease-in infinite; } @keyframes bubbleup { from { transform: translateY(16px); opacity: 0; } 20% { opacity: 1; } to { transform: translate(8px, -96px); opacity: 0; } }
+.drip { animation: drip 4s ease-in infinite; } @keyframes drip { 0% { transform: scaleY(.2) translateY(-20px); opacity: 0; } 40% { transform: none; opacity: 1; } 90%, 100% { transform: translateY(70px); opacity: 0; } }
+.scan { animation: scan 2.6s ease-in-out infinite alternate; } @keyframes scan { from { transform: translateY(-34px); } to { transform: translateY(36px); } }
+.flip { transform-origin: 50% 0; animation: flip 7s ease-in-out infinite; } @keyframes flip { 0% { transform: scaleY(0); } 8%, 94% { transform: none; } 100% { transform: scaleY(0); } }
+.needle { transform-box: view-box; animation: needle 11s linear infinite; } @keyframes needle { from { transform: translateX(-60px); } to { transform: translateX(1320px); } }
+
+/* first screen: pieces arrive one after another, small theme shapes drift behind */
+.brand, .nav .call { animation: arrive .5s ease-out backwards; } .links a { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size .25s; } .links a:hover { text-decoration: none; background-size: 100% 2px; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-18px); } } @keyframes up { from { opacity: 0; transform: translateY(24px); } }
+.intro, .search, .quick, .actions, .facts div { animation: up .7s ease-out backwards; } .search { animation-delay: .12s; } .quick { animation-delay: .2s; } .actions { animation-delay: .28s; } .facts div { animation-delay: .36s; } .facts div:nth-child(2) { animation-delay: .44s; } .facts div:nth-child(3) { animation-delay: .52s; } .facts div:nth-child(4) { animation-delay: .6s; }
+.floaters { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--fc); opacity: var(--fo, .2); }
+.floaters svg { position: absolute; width: 34px; height: 34px; } .floaters svg:nth-child(1) { left: 4%; } .floaters svg:nth-child(2) { left: 22%; width: 22px; animation-delay: -5s; } .floaters svg:nth-child(3) { left: 43%; animation-delay: -9s; } .floaters svg:nth-child(4) { left: 61%; width: 24px; animation-delay: -2.500s; } .floaters svg:nth-child(5) { left: 78%; width: 44px; height: 44px; animation-delay: -12s; } .floaters svg:nth-child(6) { left: 93%; animation-delay: -7s; }
+.m-rise svg { top: 100%; animation: rise2 16s linear infinite; } @keyframes rise2 { to { transform: translateY(-900px) rotate(300deg); } }
+.m-fall svg { top: -60px; animation: fall 15s linear infinite; } @keyframes fall { 25% { transform: translate(30px, 230px) rotate(70deg); } 50% { transform: translate(-14px, 460px) rotate(150deg); } 75% { transform: translate(26px, 690px) rotate(230deg); } 100% { transform: translate(0, 920px) rotate(320deg); } }
+.m-twinkle svg { animation: twinkle 4s ease-in-out infinite; } @keyframes twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .2; } 50% { transform: scale(1.1) rotate(40deg); opacity: 1; } }
+.m-slide svg { left: -60px !important; animation: slide2 26s linear infinite; } @keyframes slide2 { to { transform: translateX(2100px); } }
+.m-hang svg { animation: float 5s ease-in-out infinite; }
+:is(.m-twinkle, .m-slide, .m-hang) svg:nth-child(1) { top: 12%; } :is(.m-twinkle, .m-slide, .m-hang) svg:nth-child(2) { top: 78%; } :is(.m-twinkle, .m-slide, .m-hang) svg:nth-child(3) { top: 6%; } :is(.m-twinkle, .m-slide, .m-hang) svg:nth-child(4) { top: 88%; } :is(.m-twinkle, .m-slide, .m-hang) svg:nth-child(5) { top: 20%; } :is(.m-twinkle, .m-slide, .m-hang) svg:nth-child(6) { top: 58%; }
+.hero .art svg { overflow: visible; } .hero .art svg .sat { animation-duration: 4.4s; } .hero .art svg .orbit { transform-box: fill-box; transform-origin: center; animation: spin 50s linear infinite; }
+.grind { transform-origin: 160px 140px; animation: grind 2.6s ease-in-out infinite alternate; } @keyframes grind { from { transform: rotate(-9deg); } to { transform: rotate(10deg); } }
+.chase { animation: chase 1.2s linear infinite; } @keyframes chase { to { stroke-dashoffset: -32; } }
+.stampdown { transform-box: fill-box; transform-origin: center; animation: stampdown 5s ease-in infinite; } @keyframes stampdown { 0%, 100% { opacity: 0; transform: scale(1.5); } 8%, 88% { opacity: .75; transform: none; } }
+
+/* long rows move to a second line instead of being cut at the edge */
+.quick, .filters { flex-wrap: wrap; overflow: visible; }
+
+/* buttons, icons, cards */
+.nav .call, .search .btn { flex: none; } .brand { min-width: 0; }
+.btn { position: relative; overflow: hidden; } .btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent); transform: skewX(-20deg); animation: shine 5s ease-in-out infinite; } @keyframes shine { 0%, 65% { left: -60%; } 100% { left: 160%; } }
+.btn:hover .icon { animation: wiggle .5s; } h2 > .icon { margin-right: .15em; color: var(--ic, currentColor); animation: wiggle 5s ease-in-out infinite; } @keyframes wiggle { 0%, 86%, 100% { transform: rotate(0); } 90% { transform: rotate(-14deg); } 95% { transform: rotate(12deg); } }
+.facts dt .icon, .visit dt .icon { opacity: .8; } .visit dl > div .icon { transition: transform .25s; } .visit dl > div:hover .icon { transform: scale(1.3) rotate(-8deg); }
+.live { white-space: nowrap; } .live::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 5px; vertical-align: .08em; background: currentColor; border-radius: 50%; animation: ping 1.9s infinite; } @keyframes ping { 0% { box-shadow: 0 0 0 0 currentColor; } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+.cover svg { animation: float 4s ease-in-out infinite; } .med:nth-child(3n+2) .cover svg { animation-delay: -1.3s; } .med:nth-child(3n) .cover svg { animation-delay: -2.6s; }
+.med:hover .cover svg { animation: tumble .7s ease-in-out; } .med:hover :is(.art-syrup, .art-tube, .art-inhaler, .art-sachet) svg { animation: shake .6s ease-in-out; } @keyframes tumble { 50% { transform: rotate(180deg) scale(1.15); } to { transform: rotate(360deg); } } @keyframes shake { 20%, 60% { transform: rotate(-14deg); } 40%, 80% { transform: rotate(14deg); } }
+.face { animation: ring 2.8s infinite; } @keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fc) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 14px transparent; } }
+.licences li { transition: transform .25s; } .licences li:hover { transform: translateX(8px); }
+
+/* the shop at the end of the page */
+.visit { position: relative; } .scene svg { display: block; width: min(100%, 270px); height: auto; margin: 18px auto 0; }
+.shop-art .float { animation: float 3.5s ease-in-out infinite; } .shop-art .slow { animation-duration: 5s; } .shop-art .pulse { transform-box: fill-box; transform-origin: center; animation: beat 2.4s ease-in-out infinite; }
+.foot { position: relative; overflow: hidden; } .foot .wrap { position: relative; } .foot .floaters { opacity: .28; } .foot .floaters svg:nth-child(-n+2) { left: 55%; } .foot .floaters svg:nth-child(2) { left: 70%; }
+
+@keyframes r-rise { from { opacity: 0; transform: translateY(26px); } } @keyframes r-pop { from { opacity: 0; transform: translateY(14px) scale(.9); } } @keyframes r-tilt { from { opacity: 0; transform: translateY(30px) rotate(-5deg); } } @keyframes r-drop { from { opacity: 0; transform: translateY(-34px); } } @keyframes r-left { from { opacity: 0; transform: translateX(-34px); } } @keyframes r-turn { from { opacity: 0; transform: perspective(700px) rotateY(-70deg); } } @keyframes r-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } } @keyframes r-blur { from { opacity: 0; filter: blur(10px); } } @keyframes glint { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+.still, .still *, .still *::before, .still *::after { animation-play-state: paused !important; }
+@media (max-width: 860px) { .floaters { opacity: calc(var(--fo, .2) * .7); } .floaters svg { scale: .75; } .floaters svg:nth-child(3), .floaters svg:nth-child(5) { display: none; } }
+
+/* this site */
+:root { --fc: #a86a00; --fo: 0.2; }
+.shown { animation-name: r-pop; }
+.hero h1 { color: transparent; background: linear-gradient(100deg, #2a2118 42%, #a35c00 50%, #2a2118 58%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; animation: glint 7s linear infinite; }
+@media (min-width: 861px) { .info { grid-template-columns: 1.25fr 1fr; } .visit { grid-column: 1; grid-row: 1 / span 2; } .licences { grid-column: 2; grid-row: 1; } .pharmacist { grid-column: 2; grid-row: 2; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .floaters { display: none; } .hero h1 { background-position: 50% 0; } }
+@media print { .floaters, .strip { display: none; } }

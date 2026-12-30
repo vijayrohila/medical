@@ -10,7 +10,7 @@
         <div class="fields">
             <h1>Admin sign in</h1>
             <p class="muted">Welcome back.</p>
-            <label>Email <input type="email" name="email" value="{{ old('email') }}" autocomplete="username" required autofocus></label>
+            <label>Email <input type="email" name="email" maxlength="255" value="{{ old('email') }}" autocomplete="username" required autofocus></label>
             <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
             <label class="check"><input type="checkbox" name="remember" value="1"> Keep me signed in</label>
             <button>Sign in</button>

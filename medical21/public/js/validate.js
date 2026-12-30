@@ -67,7 +67,9 @@ jQuery(($) => {
     const store = $('input[name=pharmacist_name]').closest('form');
     check(store, {
         rules: {
-            name: { maxlength: 255 }, owner_name: { maxlength: 255 }, hours: { maxlength: 255 },
+            name: { maxlength: 255 }, owner_name: { maxlength: 255 }, email: { maxlength: 255 },
+            open_time: { required: () => $('[name=close_time]').val() !== '' },
+            close_time: { required: () => $('[name=open_time]').val() !== '' },
             address: { maxlength: 500 }, district: { maxlength: 100 }, phone: { maxlength: 20 },
             pincode: { digits: true, minlength: 6, maxlength: 6 },
             pharmacist_name: { maxlength: 255 }, pharmacist_reg_no: { maxlength: 100 },

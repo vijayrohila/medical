@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Store;
+use App\Services\OpeningHours;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -27,8 +28,9 @@ class StoreController extends Controller
             'district' => 'required|string|max:100',
             'pincode' => 'nullable|digits:6',
             'phone' => 'nullable|string|max:20',
-            'email' => 'nullable|email',
-            'hours' => 'nullable|string|max:255',
+            'email' => 'nullable|email|max:255',
+            'open_time' => 'nullable|required_with:close_time|date_format:H:i',
+            'close_time' => 'nullable|required_with:open_time|date_format:H:i',
             'pharmacist_name' => 'required|string|max:255',
             'pharmacist_reg_no' => 'required|string|max:100',
             'public_url' => 'nullable|url:http,https|max:255',
@@ -46,7 +48,11 @@ class StoreController extends Controller
         }
 
         $store = Store::first() ?? new Store;
-        $fields = collect($data)->except(['licences', 'photo'])->all();
+        $fields = collect($data)->except(['licences', 'photo', 'open_time', 'close_time'])->all();
+        // Left empty, the saved hours stay as they are.
+        if (! empty($data['open_time'])) {
+            $fields['hours'] = OpeningHours::format($data['open_time'], $data['close_time']);
+        }
         $fields['photo_consent'] = $request->boolean('photo_consent');
 
         if ($request->hasFile('photo') || $request->boolean('remove_photo')) {

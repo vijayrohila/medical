@@ -57,9 +57,9 @@
             @php($rows = array_values(old('licences', $store->licences->map(fn ($l) => ['form' => $l->form, 'number' => $l->number, 'valid_until' => $l->valid_until?->format('Y-m-d')])->all())))
             @for ($i = 0; $i < max(4, count($rows) + 1); $i++)
                 <div class="row">
-                    <input name="licences[{{ $i }}][form]" maxlength="50" value="{{ $rows[$i]['form'] ?? '' }}" placeholder="Form (e.g. 20, 21)" aria-label="Licence form">
-                    <input name="licences[{{ $i }}][number]" maxlength="100" value="{{ $rows[$i]['number'] ?? '' }}" placeholder="Licence number" aria-label="Licence number">
-                    <input type="date" name="licences[{{ $i }}][valid_until]" value="{{ $rows[$i]['valid_until'] ?? '' }}" aria-label="Valid until">
+                    <label><span>Form</span> <input name="licences[{{ $i }}][form]" maxlength="50" value="{{ $rows[$i]['form'] ?? '' }}" placeholder="e.g. 20"></label>
+                    <label><span>Licence number</span> <input name="licences[{{ $i }}][number]" maxlength="100" value="{{ $rows[$i]['number'] ?? '' }}" placeholder="Licence number"></label>
+                    <label><span>Valid till</span> <input type="date" name="licences[{{ $i }}][valid_until]" value="{{ $rows[$i]['valid_until'] ?? '' }}"></label>
                 </div>
             @endfor
         </section>

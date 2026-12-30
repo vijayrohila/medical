@@ -448,3 +448,13 @@ main > form.login { display: grid; grid-template-columns: 1fr 1fr; max-width: 76
     nav.admin, .backoffice nav.admin, .no-print, .savebar { display: none !important; }
     main { padding-top: 12mm !important; }
 }
+
+/* licence rows: a name over every box */
+.row label { margin: 0; font-size: .85rem; }
+.row input { margin-top: 4px !important; }
+
+/* licence rows: column names once at the top; phones stack the boxes, so every licence keeps them */
+@media (min-width: 721px) {
+    .row ~ .row label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .row ~ .row input { margin-top: 0 !important; }
+}
